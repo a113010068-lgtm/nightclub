@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIGMA 謎 | 頂級複合式餐酒館</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+TC:wght@300;400;700&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-purple: #9d00ff;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #050505;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* 霓虹文字效果 */
+        .neon-text-pink {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
+        }
+        
+        .neon-text-gold {
+            text-shadow: 0 0 5px #fff, 0 0 10px var(--gold), 0 0 20px var(--gold), 0 0 40px #8a6d1c;
+        }
+
+        /* 霓虹邊框效果 */
+        .neon-box {
+            position: relative;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .neon-box:hover {
+            box-shadow: 0 0 15px var(--neon-purple), inset 0 0 15px var(--neon-purple);
+            border-color: var(--neon-purple);
+            transform: translateY(-5px);
+        }
+
+        /* SVG 描邊動畫 */
+        .svg-logo path {
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 2;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 4s ease-in-out forwards;
+            filter: drop-shadow(0 0 8px var(--gold));
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* 背景微粒動畫 */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,0,127,0.8) 0%, rgba(157,0,255,0) 70%);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-100px) scale(1.5); opacity: 0.7; }
+        }
+
+        /* 漸層疊加 */
+        .bg-overlay {
+            background: linear-gradient(to bottom, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.9) 100%);
+        }
+
+        /* 滾動淡入動畫類別 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 自訂按鈕 */
+        .btn-glow {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+        
+        .btn-glow:hover {
+            box-shadow: 0 0 20px var(--neon-pink);
+            transform: scale(1.05);
+        }
+
+        /* 導覽列滾動變色 */
+        .nav-scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 0, 127, 0.3);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center">
+        <a href="#" class="text-2xl font-cinzel font-bold tracking-widest text-white flex items-center gap-2 group">
+            <span class="text-[#d4af37] group-hover:neon-text-gold transition-all duration-300">ENIGMA</span>
+            <span class="text-sm font-serif-tc text-gray-400 group-hover:text-white">謎</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+            <a href="#about" class="text-sm tracking-wider hover:text-[#ff007f] transition-colors duration-300">隱秘氛圍</a>
+            <a href="#menu" class="text-sm tracking-wider hover:text-[#ff007f] transition-colors duration-300">極致饗宴</a>
+            <a href="#gallery" class="text-sm tracking-wider hover:text-[#ff007f] transition-colors duration-300">午夜幻影</a>
+            <a href="#reserve" class="px-6 py-2 border border-[#d4af37] text-[#d4af37] rounded-full hover:bg-[#d4af37] hover:text-black transition-all duration-300 shadow-[0_0_10px_rgba(212,175,55,0.2)] hover:shadow-[0_0_20px_rgba(212,175,55,0.6)]">預約黑夜</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 hidden flex-col items-center justify-center space-y-8 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-white">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#about" class="mobile-link text-2xl font-serif-tc hover:text-[#ff007f] transition-colors">隱秘氛圍</a>
+        <a href="#menu" class="mobile-link text-2xl font-serif-tc hover:text-[#ff007f] transition-colors">極致饗宴</a>
+        <a href="#gallery" class="mobile-link text-2xl font-serif-tc hover:text-[#ff007f] transition-colors">午夜幻影</a>
+        <a href="#reserve" class="mobile-link text-2xl text-[#d4af37] font-serif-tc border-b border-[#d4af37] pb-1">立即預約</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&q=80&w=1920" alt="" class="w-full h-full object-cover object-center opacity-40">
+            <div class="absolute inset-0 bg-overlay"></div>
+        </div>
+
+        <!-- SVG Ambient Particles -->
+        <div class="particles z-0" id="particles">
+            <!-- JavaScript will generate particles here -->
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center flex flex-col items-center w-full px-4">
+            
+            <!-- Mysterious SVG Logo Animation -->
+            <svg class="svg-logo w-48 h-48 md:w-64 md:h-64 mb-6" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- An abstract diamond/eye shape representing mystery -->
+                <path d="M50 10 L90 50 L50 90 L10 50 Z" />
+                <path d="M30 50 Q50 20 70 50 Q50 80 30 50 Z" />
+                <circle cx="50" cy="50" r="8" fill="rgba(212,175,55,0)" stroke="var(--gold)" />
+                <path d="M50 42 L50 58 M42 50 L58 50" />
+            </svg>
+
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-cinzel font-bold mb-2 tracking-[0.2em] neon-text-gold opacity-0 animate-[fadeInUp_1s_ease_1.5s_forwards]">ENIGMA</h1>
+            <p class="text-xl md:text-3xl font-serif-tc text-white tracking-widest mb-8 opacity-0 animate-[fadeInUp_1s_ease_2s_forwards]">夜幕降臨，慾望覺醒</p>
+            
+            <a href="#reserve" class="opacity-0 animate-[fadeInUp_1s_ease_2.5s_forwards] btn-glow text-white font-serif-tc tracking-widest py-4 px-10 rounded-full text-lg shadow-lg flex items-center gap-2 group">
+                揭開夜的序幕 
+                <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center opacity-0 animate-[fadeIn_2s_ease_3s_forwards]">
+            <span class="text-xs tracking-widest text-gray-400 mb-2 font-serif-tc">SCROLL</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-[#d4af37] to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- About Section (Vibe) -->
+    <section id="about" class="py-24 bg-[#050505] relative">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-pink-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=800" alt="" class="relative rounded-lg shadow-2xl w-full h-[500px] object-cover filter brightness-75 group-hover:brightness-100 transition-all duration-500">
+                    
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-6 -left-6 w-24 h-24 border-b-2 border-l-2 border-[#d4af37] z-10 hidden md:block"></div>
+                </div>
+                
+                <div class="reveal space-y-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-[#d4af37]"></div>
+                        <h3 class="text-[#d4af37] tracking-widest font-serif-tc">THE VIBE</h3>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif-tc leading-tight">不只是微醺<br><span class="neon-text-pink">是一場感官盛宴</span></h2>
+                    <p class="text-gray-400 leading-relaxed font-light text-lg">
+                        當城市的喧囂褪去，【ENIGMA 謎】的大門為您敞開。這是一座隱藏於都市叢林中的迷幻殿堂，結合了米其林星級的創意料理、世界冠軍級的調酒工藝，以及深邃迷離的電音派對氛圍。
+                    </p>
+                    <p class="text-gray-400 leading-relaxed font-light text-lg">
+                        在這裡，您可以卸下白日的偽裝，在光影交錯與重低音的環繞下，找回最原始的悸動。每一口啜飲，都是對靈魂的探索；每一道佳餚，都是視覺與味覺的華麗交響。
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="border-l border-[#ff007f] pl-4">
+                            <h4 class="text-white font-serif-tc text-xl mb-1">魅惑調酒</h4>
+                            <p class="text-xs text-gray-500 tracking-wider">SIGNATURE COCKTAILS</p>
+                        </div>
+                        <div class="border-l border-[#d4af37] pl-4">
+                            <h4 class="text-white font-serif-tc text-xl mb-1">奢華焰烤</h4>
+                            <p class="text-xs text-gray-500 tracking-wider">PREMIUM DINING</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section id="menu" class="py-24 relative bg-gradient-to-b from-[#050505] via-[#110515] to-[#050505]">
+        <!-- Decorative SVG wave -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden opacity-10">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="w-full h-16">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="url(#wave-gradient)"></path>
+                <defs>
+                    <linearGradient id="wave-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#ff007f" />
+                        <stop offset="100%" stop-color="#9d00ff" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="container mx-auto px-6 md:px-12 max-w-7xl relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-serif-tc mb-4">極致 <span class="text-[#d4af37]">饗宴</span></h2>
+                <p class="text-gray-400 tracking-widest text-sm">TASTE THE MYSTERY</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="neon-box rounded-xl overflow-hidden group reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" alt="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 text-center relative">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-[#050505] rounded-full border border-[#d4af37] flex items-center justify-center z-20">
+                            <i data-lucide="flame" class="w-6 h-6 text-[#d4af37]"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif-tc text-white mb-3 mt-2">暗黑松露熟成牛排</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">頂級乾式熟成肋眼，佐以靈魂黑松露與波本威士忌烈焰，視覺與味蕾的雙重震撼。</p>
+                        <span class="text-[#d4af37] font-cinzel text-lg tracking-wider">NT$ 2,800</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="neon-box rounded-xl overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&q=80&w=800" alt="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 text-center relative">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-[#050505] rounded-full border border-[#ff007f] flex items-center justify-center z-20">
+                            <i data-lucide="wine" class="w-6 h-6 text-[#ff007f]"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif-tc text-white mb-3 mt-2">霓虹幻影 (Signature)</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">琴酒基底融合冷萃玫瑰與迷幻紫羅蘭，上桌時伴隨乾冰煙霧，彷彿飲下整個夜的魅惑。</p>
+                        <span class="text-[#ff007f] font-cinzel text-lg tracking-wider">NT$ 450</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="neon-box rounded-xl overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&q=80&w=800" alt="" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="p-8 text-center relative">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-[#050505] rounded-full border border-[#9d00ff] flex items-center justify-center z-20">
+                            <i data-lucide="utensils-crossed" class="w-6 h-6 text-[#9d00ff]"></i>
+                        </div>
+                        <h3 class="text-2xl font-serif-tc text-white mb-3 mt-2">深海夜明珠</h3>
+                        <p class="text-sm text-gray-400 mb-6 line-clamp-2">頂級冷燻鮭魚搭配晶瑩剔透的鮭魚卵與魚子醬，宛如深海中的璀璨明珠，入口即化的奢華滋味。</p>
+                        <span class="text-[#9d00ff] font-cinzel text-lg tracking-wider">NT$ 880</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center reveal">
+                <a href="#" class="inline-block border-b border-gray-500 text-gray-400 hover:text-white hover:border-white transition pb-1 tracking-widest text-sm">查看完整菜單與酒單</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Vibe Section -->
+    <section id="gallery" class="py-20 bg-black overflow-hidden">
+        <div class="container mx-auto px-4 max-w-[1400px]">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif-tc mb-2"><span class="neon-text-purple">午夜</span> 幻影</h2>
+                    <p class="text-gray-400 tracking-widest text-sm">THE NIGHT IS YOUNG</p>
+                </div>
+                <p class="text-gray-500 hidden md:block max-w-md text-right text-sm">
+                    在這裡，每一個角落都是光影的魔術，每一次舉杯都是故事的開端。準備好迷失在 Enigma 的魅力中了嗎？
+                </p>
+            </div>
+
+            <!-- Masonry-like Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="col-span-2 md:col-span-2 row-span-2 overflow-hidden rounded-xl reveal relative group">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-end p-6">
+                        <p class="text-white font-serif-tc text-xl translate-y-4 group-hover:translate-y-0 transition-transform">DJ 派對之夜</p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&q=80&w=800" alt="" class="w-full h-full object-cover min-h-[300px] md:min-h-[500px] hover:scale-105 transition duration-700 filter brightness-75 hover:brightness-110">
+                </div>
+                <div class="overflow-hidden rounded-xl reveal relative group" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&q=80&w=600" alt="" class="w-full h-full object-cover min-h-[200px] md:min-h-[240px] hover:scale-110 transition duration-700 filter contrast-125">
+                </div>
+                <div class="overflow-hidden rounded-xl reveal relative group" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=600" alt="" class="w-full h-full object-cover min-h-[200px] md:min-h-[240px] hover:scale-110 transition duration-700">
+                </div>
+                <div class="col-span-2 overflow-hidden rounded-xl reveal relative group" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?auto=format&fit=crop&q=80&w=1200" alt="" class="w-full h-full object-cover min-h-[200px] md:min-h-[240px] hover:scale-105 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="py-24 relative overflow-hidden bg-[#0a0508]">
+        <!-- Abstract Background SVG -->
+        <svg class="absolute inset-0 w-full h-full opacity-5 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="hexagons" width="50" height="43.4" patternUnits="userSpaceOnUse" patternTransform="scale(2)">
+                    <polygon points="24.8,22 37.3,29.2 37.3,43.7 24.8,50.9 12.3,43.7 12.3,29.2" id="hex" fill="none" stroke="#ff007f" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#hexagons)" />
+        </svg>
+
+        <div class="container mx-auto px-6 max-w-4xl relative z-10">
+            <div class="bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8 md:p-12 shadow-[0_0_50px_rgba(255,0,127,0.1)] reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-5xl font-serif-tc mb-4">預約 <span class="neon-text-pink">專屬黑夜</span></h2>
+                    <p class="text-gray-400">確保您的座位，開啟一段不可思議的感官旅程。VIP 包廂請提前一週預訂。</p>
+                </div>
+
+                <form id="reservation-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm text-gray-400 font-serif-tc tracking-wider">姓名 NAME</label>
+                            <input type="text" required class="w-full bg-transparent border-b border-gray-600 focus:border-[#ff007f] text-white py-2 outline-none transition-colors placeholder-gray-700" placeholder="您的尊姓大名">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-gray-400 font-serif-tc tracking-wider">電話 PHONE</label>
+                            <input type="tel" required class="w-full bg-transparent border-b border-gray-600 focus:border-[#ff007f] text-white py-2 outline-none transition-colors placeholder-gray-700" placeholder="09xx-xxx-xxx">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-gray-400 font-serif-tc tracking-wider">日期 DATE</label>
+                            <input type="date" required class="w-full bg-transparent border-b border-gray-600 focus:border-[#ff007f] text-white py-2 outline-none transition-colors [color-scheme:dark]">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-gray-400 font-serif-tc tracking-wider">人數 GUESTS</label>
+                            <select class="w-full bg-transparent border-b border-gray-600 focus:border-[#ff007f] text-white py-2 outline-none transition-colors appearance-none">
+                                <option value="1" class="bg-black">1 人</option>
+                                <option value="2" class="bg-black" selected>2 人</option>
+                                <option value="3" class="bg-black">3 人</option>
+                                <option value="4" class="bg-black">4 人</option>
+                                <option value="5+" class="bg-black">5 人以上 (含包廂)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2 pt-4">
+                        <label class="text-sm text-gray-400 font-serif-tc tracking-wider">特殊需求 SPECIAL REQUESTS</label>
+                        <textarea class="w-full bg-transparent border-b border-gray-600 focus:border-[#ff007f] text-white py-2 outline-none transition-colors placeholder-gray-700 resize-none h-20" placeholder="慶生、紀念日或其他需求..."></textarea>
+                    </div>
+
+                    <div class="pt-6 text-center">
+                        <button type="submit" class="btn-glow w-full md:w-auto text-white font-serif-tc tracking-widest py-4 px-16 rounded-full text-lg shadow-lg">
+                            送出預約申請
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Alert Modal (Hidden by default) -->
+    <div id="success-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#111] border border-[#d4af37] p-8 rounded-xl max-w-sm w-full text-center shadow-[0_0_30px_rgba(212,175,55,0.3)] transform scale-95 transition-transform duration-300" id="modal-content">
+            <i data-lucide="check-circle" class="w-16 h-16 text-[#d4af37] mx-auto mb-4"></i>
+            <h3 class="text-2xl font-serif-tc text-white mb-2">預約已送出</h3>
+            <p class="text-gray-400 text-sm mb-6">我們的暗夜使者將盡快與您聯繫確認訂位細節，期待您的蒞臨。</p>
+            <button id="close-modal" class="px-6 py-2 border border-[#d4af37] text-[#d4af37] rounded-full hover:bg-[#d4af37] hover:text-black transition-colors w-full">
+                關閉
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-white/5 relative z-10">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="text-2xl font-cinzel font-bold tracking-widest text-[#d4af37] mb-4 inline-block">
+                        ENIGMA <span class="text-sm font-serif-tc text-gray-500">謎</span>
+                    </a>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
+                        打破常規的複合式餐酒館體驗。頂級料理、冠軍調酒、迷幻聲光，為您定義台北的璀璨之夜。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-serif-tc mb-4 tracking-widest text-sm">營業時間</h4>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li>週日 - 週四: 18:00 - 02:00</li>
+                        <li>週五 - 週六: 18:00 - 04:00</li>
+                        <li class="text-[#ff007f] pt-2">每週三 DJ 特典之夜</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-serif-tc mb-4 tracking-widest text-sm">聯絡我們</h4>
+                    <ul class="text-gray-500 text-sm space-y-2 mb-6">
+                        <li>台北市信義區松壽路 XX 號 B1</li>
+                        <li>02-XXXX-XXXX</li>
+                        <li>info@enigmabistro.com</li>
+                    </ul>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#ff007f] hover:text-white transition-colors text-gray-400">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#ff007f] hover:text-white transition-colors text-gray-400">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-gray-600 text-xs">
+                <p>&copy; 2026 ENIGMA Bistro & Lounge. All Rights Reserved. 禁止酒駕 ｜ 未滿十八歲禁止飲酒</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CSS Keyframes definitions that couldn't be purely in Tailwind classes -->
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. Generate Floating Particles dynamically
+        const particleContainer = document.getElementById('particles');
+        const colors = ['#ff007f', '#9d00ff', '#d4af37'];
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Randomize properties
+            const size = Math.random() * 80 + 20; // 20px to 100px
+            const posX = Math.random() * 100; // 0% to 100%
+            const posY = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 10 + 10; // 10s to 20s
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}%`;
+            particle.style.top = `${posY}%`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            // Simplified particle background based on selected color
+            particle.style.background = `radial-gradient(circle, ${color}40 0%, transparent 70%)`;
+            
+            particleContainer.appendChild(particle);
+        }
+
+        // 2. Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 3. Scroll Reveal Animation using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 4. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                // Small delay to allow display:block to apply before changing opacity
+                setTimeout(() => {
+                    mobileMenu.classList.remove('opacity-0');
+                    mobileMenu.classList.add('opacity-100');
+                }, 10);
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            } else {
+                mobileMenu.classList.remove('opacity-100');
+                mobileMenu.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // 5. Reservation Form Submit & Modal
+        const form = document.getElementById('reservation-form');
+        const modal = document.getElementById('success-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent actual submission
+            
+            // Show modal
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.classList.add('opacity-100');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+            
+            // Reset form
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
